@@ -47,21 +47,11 @@ docker node update --label-add='name=linux-1' $(docker node ls -q)
 
 # Build and start services
 echo "Building and starting Docker Compose services..."
-docker-compose -f CTFd/docker-compose.yml exec ctfd python manage.py set_config whale:auto_connect_network
+docker build -t ctfd_local:latest .
+docker compose up -d
 
-
-# # Configure CTFd Whale with Docker API settings
-# echo "Configuring CTFd Whale..."
-# docker exec ctfd_cybermeister-db-1 mariadb -uctfd -pctfd ctfd -e "
-# INSERT INTO config (key, value) VALUES ('whale_api_url', 'tcp://host.docker.internal:2375') 
-# ON DUPLICATE KEY UPDATE value='tcp://host.docker.internal:2375';
-# " 2>/dev/null || echo "Whale config will be set on first run"
-
-# Restart CTFd to ensure everything is loaded
-echo "Restarting CTFd..."
-docker compose restart ctfd
-
+echo ""
 echo "Setup complete! CTFd is running on http://localhost:8000"
-echo "Docker Swarm could cause a delay in the initial startup of CTFd Whale plugin as it connects to the Docker API."
-echo "Don't forget to set the CTFd API URL in the Whale plugin settings after logging into CTFd."
-echo "The Docker API URL should be: tcp://host.docker.internal:2375"
+echo "Docker Swarm may cause initial delay in CTFd Whale plugin startup."
+echo "Docker API URL: tcp://host.docker.internal:2375"
+echo ""
