@@ -10,6 +10,7 @@
 
   {% block stylesheets %}
     {{ Assets.css("assets/scss/main.scss") }}
+    <link rel="stylesheet" href="{{ url_for('views.themes', path='core/static/css/cybermeister.css') }}">
   {% endblock %}
 
   {{ Plugins.styles }}
